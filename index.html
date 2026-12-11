@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forza – Jogo no Roblox</title>
+<meta name="description" content="Forza, o jogo no Roblox. Entre, chame seus amigos e jogue agora.">
+<meta name="claude:search" content="Site de divulgação do jogo Forza, feito para Roblox. Página escura com a logo do jogo em verde e branco como fundo, partículas verdes, faixa em movimento, botão para jogar, destaques e passo a passo para entrar. Parecido com uma página inicial de jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2bff7a; --deep:#04120a; --bg:#061d10; --card:#0b2616; --text:#eafff1; --muted:#9cc7ad; --line:#16482b;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;font-size:1.05rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--g);box-shadow:0 0 12px var(--g);z-index:50}
+
+/* Hero com a imagem de fundo */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:1.25rem 0 3rem;overflow:hidden;
+  background:var(--deep) url("forza-bg.jpg") center/cover no-repeat;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{from{background-size:100% auto}to{background-size:108% auto}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--deep));pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{display:flex;flex-direction:column;flex:1;z-index:2}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600;text-shadow:0 2px 8px #000}
+.nav a{text-decoration:none;padding:.4rem .2rem;transition:color .2s}
+.nav a:hover{color:var(--g)}
+.nav .links{display:flex;gap:1.25rem}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:var(--g);text-shadow:0 0 14px var(--g)}
+.hero-body{margin-top:auto;text-align:center}
+.lead{font-size:1.3rem;font-weight:600;margin:0 auto 1.4rem;max-width:30rem;text-shadow:0 2px 10px #000;animation:pop 1s .2s both}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;animation:pop 1s .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+.btn{display:inline-block;background:var(--g);color:var(--deep);text-decoration:none;font-weight:800;padding:1rem 1.8rem;border-radius:.7rem;font-size:1.1rem;
+  box-shadow:0 0 0 0 rgba(43,255,122,.7);animation:pulse 2s infinite;transition:transform .15s,background .2s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3s infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(43,255,122,0)}100%{box-shadow:0 0 0 0 rgba(43,255,122,0)}}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn.alt{background:rgba(4,18,10,.6);color:var(--g);border:2px solid var(--g);animation:none}
+.btn.alt::after{display:none}
+.btn.alt:hover{background:var(--g);color:var(--deep)}
+
+/* Celular em pé: imagem inteira no topo, textos embaixo */
+@media (max-aspect-ratio:1/1){
+  .hero{background-size:100% auto;background-position:top center;animation:none}
+  .hero::after{height:30%}
+}
+
+.marquee{background:var(--g);color:var(--deep);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1.3rem;padding:.7rem 0;transform:rotate(-1.2deg);margin:-1rem -2rem 0;position:relative;z-index:3}
+.marquee div{display:inline-block;animation:slide 22s linear infinite}
+.marquee span{margin:0 1.4rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:4rem 0}
+h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 1rem;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--g);text-shadow:0 0 18px rgba(43,255,122,.5)}
+.about p{max-width:38rem;color:var(--muted);margin:0;font-size:1.15rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.8rem}
+.card{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.5rem;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(14rem circle at var(--mx) var(--my),rgba(43,255,122,.22),transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--g);box-shadow:0 12px 40px -12px rgba(43,255,122,.5)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card .ico{font-size:2rem;display:block;margin-bottom:.4rem;transition:transform .3s}
+.card:hover .ico{transform:rotate(-12deg) scale(1.25)}
+.card h3{margin:0 0 .4rem;font-size:1.25rem;color:var(--g)}
+.card p{margin:0;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:.9rem;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.25rem;transition:transform .2s,border-color .2s}
+.steps li:hover{transform:translateX(8px);border-color:var(--g)}
+.steps li::before{content:counter(s);flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--g);color:var(--deep);font-weight:800;display:grid;place-items:center;box-shadow:0 0 16px rgba(43,255,122,.6)}
+.cta{text-align:center;border-radius:1.2rem;padding:3.2rem 1.25rem;border:1px solid var(--g);
+  background:radial-gradient(30rem 14rem at 50% 0,rgba(43,255,122,.28),transparent 70%),var(--card);box-shadow:0 0 50px -10px rgba(43,255,122,.5)}
+.cta .btn{margin-top:.8rem}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.grid .rv:nth-child(2){transition-delay:.12s}.grid .rv:nth-child(3){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <span class="logo">FORZA</span>
+      <div class="links">
+        <a href="#sobre">Sobre</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#como-jogar">Como jogar</a>
+      </div>
+    </nav>
+    <div class="hero-body">
+      <h1 class="sr">Forza</h1>
+      <p class="lead">Entre no servidor, chame seus amigos e jogue Forza no Roblox.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.roblox.com/" target="_blank" rel="noopener">Jogar agora</a>
+        <a class="btn alt" href="#como-jogar">Como entrar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>FORZA</span><span>JOGUE AGORA</span><span>FORZA</span><span>CHAME OS AMIGOS</span><span>FORZA</span><span>DISPONÍVEL NO ROBLOX</span>
+  <span>FORZA</span><span>JOGUE AGORA</span><span>FORZA</span><span>CHAME OS AMIGOS</span><span>FORZA</span><span>DISPONÍVEL NO ROBLOX</span>
+</div></div>
+
+<main>
+  <section id="sobre" class="about">
+    <div class="wrap rv">
+      <h2>O que é o <em>Forza</em></h2>
+      <p>Forza é um jogo criado no Roblox. Você abre o link, entra e joga direto do computador, celular ou console, sem instalar nada além do próprio Roblox.</p>
+    </div>
+  </section>
+  <section id="destaques">
+    <div class="wrap">
+      <h2 class="rv">Por que <em>jogar</em></h2>
+      <div class="grid">
+        <div class="card rv"><span class="ico">👥</span><h3>Jogue com amigos</h3><p>Convide quem você quiser e entrem juntos no mesmo servidor.</p></div>
+        <div class="card rv"><span class="ico">⚡</span><h3>Grátis para entrar</h3><p>Basta ter uma conta no Roblox para começar a jogar.</p></div>
+        <div class="card rv"><span class="ico">🚀</span><h3>Em evolução</h3><p>O jogo recebe melhorias. Fique de olho nas novidades.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="como-jogar">
+    <div class="wrap">
+      <h2 class="rv">Como <em>jogar</em></h2>
+      <ol class="steps">
+        <li class="rv">Entre na sua conta do Roblox ou crie uma.</li>
+        <li class="rv">Toque em “Jogar agora” nesta página.</li>
+        <li class="rv">Aguarde carregar e comece a jogar Forza.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap rv">
+      <div class="cta">
+        <h2>Pronto para <em>jogar</em>?</h2>
+        <a class="btn" href="https://www.roblox.com/" target="_blank" rel="noopener">Jogar Forza</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Forza é um jogo feito na plataforma Roblox. Este site não é afiliado à Roblox Corporation.</div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar=document.getElementById("bar");
+  function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+"%"}
+  addEventListener("scroll",prog,{passive:true});prog();
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("on")})}
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+  });
+  if(reduce)return;
+  var cv=document.getElementById("fx"),ctx=cv.getContext("2d"),W,H,ps=[];
+  function size(){var r=cv.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+  size();addEventListener("resize",size);
+  var N=Math.min(60,Math.floor(innerWidth/18));
+  for(var i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,v:Math.random()*.5+.2,a:Math.random()*.6+.3});
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(function(p){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="rgba(43,255,122,"+p.a+")";ctx.shadowColor="#2bff7a";ctx.shadowBlur=12;ctx.fill()});
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
